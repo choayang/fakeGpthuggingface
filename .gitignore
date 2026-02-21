@@ -1,0 +1,42 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+.pytest_cache/
+
+# Virtualenvs
+.venv/
+**/.venv/
+
+# Env files (secrets)
+.env
+**/.env
+
+# Node
+node_modules/
+dist/
+build/
+
+# Vite
+frontend/dist/
+
+.DS_Store
+__pycache__/
+.venv/
+env/
+venv/
+.mypy_cache/
+.pytest_cache/
+*.pyc
+
+node_modules/
+dist/
+*.log
+
+.env
+.env.*
+!.env.example
+

@@ -1,0 +1,219 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.chat-card {
+  width: 100%;
+  max-width: 960px;
+  background-color: #0b1220;
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.chat-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: radial-gradient(
+      1000px 300px at 20% 0%,
+      rgba(99, 102, 241, 0.22),
+      transparent 60%
+    ),
+    radial-gradient(
+      1000px 300px at 80% 0%,
+      rgba(56, 189, 248, 0.18),
+      transparent 60%
+    );
+}
+
+.chat-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.chat-subtitle {
+  color: rgba(226, 232, 240, 0.75);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem 1.25rem 1.75rem;
+  background: linear-gradient(180deg, #0b1220 0%, #0b1220 40%, #0a1020 100%);
+}
+
+.chat-empty-state {
+  text-align: center;
+  color: rgba(148, 163, 184, 0.9);
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}
+
+.typing-indicator {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(226, 232, 240, 0.7);
+  animation: typingPulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typingPulse {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.error-banner {
+  color: #dc2626;
+  font-size: 0.9rem;
+  padding: 0.25rem 1.5rem;
+  border-top: 1px solid #fee2e2;
+  background-color: #fef2f2;
+}
+
+.input-wrapper {
+  padding: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(2, 6, 23, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.chat-input-form {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background-color: rgba(15, 23, 42, 0.6);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.35);
+}
+
+.chat-textarea {
+  flex: 1;
+  border: none;
+  resize: none;
+  font-size: 1rem;
+  color: rgba(226, 232, 240, 0.92);
+  font-family: inherit;
+  outline: none;
+  background: transparent;
+}
+
+.chat-submit {
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #22c55e);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.chat-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.message-row.is-human {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(148, 163, 184, 0.1);
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.message-row.is-human .avatar {
+  background: rgba(99, 102, 241, 0.22);
+}
+
+.bubble {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: min(78%, 720px);
+  border-radius: 18px;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 14px 40px rgba(2, 6, 23, 0.35);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.55);
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.bubble-user {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(34, 197, 94, 0.75));
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #ffffff;
+}
+
+.bubble-assistant {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.bubble-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.bubble-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.55;
+}
+

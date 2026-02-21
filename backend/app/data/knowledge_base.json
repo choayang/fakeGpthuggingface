@@ -1,0 +1,18 @@
+[
+  {
+    "id": "project-overview",
+    "source": "repo",
+    "content": "이 서비스는 Hugging Face 임베딩 BGE-M3와 HF Inference LLM을 사용해 RAG 기반 스트리밍 챗봇을 제공합니다. 컨텍스트 우선 답변과 근거 부족 시 모른다고 응답합니다."
+  },
+  {
+    "id": "usage-steps",
+    "source": "repo",
+    "content": "백엔드를 실행하려면 HF_API_TOKEN 과 HF_LLM_MODEL, BGE_MODEL 환경 변수를 설정한 뒤 uvicorn app.main:app --reload 로 서버를 시작합니다."
+  },
+  {
+    "id": "frontend-stream",
+    "source": "repo",
+    "content": "프런트엔드는 /chat/stream 엔드포인트에 NDJSON 스트림을 POST로 연결해 토큰 단위로 응답을 표시합니다."
+  }
+]
+
